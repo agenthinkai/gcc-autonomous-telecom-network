@@ -1,0 +1,23 @@
+graph TD
+    subgraph Urban High-Density
+        A[Small Cells] -->|Fiber Backhaul| B{In-Country Cloud Data Center};
+    end
+
+    subgraph Desert/Remote Coverage
+        C[Small Cells] -->|LEO Satellite Backhaul| D[LEO Satellite];
+        D --> E[Satellite Gateway];
+        E -->|Fiber Link| B;
+    end
+
+    subgraph In-Country Cloud Data Center
+        B --> F[O-DU];
+        B --> G[O-CU];
+        B --> H[RAN Intelligent Controller - RIC];
+        B --> I[5G Core];
+    end
+
+    style B fill:#f9f,stroke:#333,stroke-width:2px
+    style F fill:#ccf,stroke:#333,stroke-width:2px
+    style G fill:#ccf,stroke:#333,stroke-width:2px
+    style H fill:#ccf,stroke:#333,stroke-width:2px
+    style I fill:#ccf,stroke:#333,stroke-width:2px

@@ -1,0 +1,24 @@
+graph TD
+    A[Start: Monitor Network & External Data] --> B{Real-time Data Ingestion};
+    B --> C[GCC Electricity Prices];
+    B --> D[Network Traffic Load];
+    B --> E[Peak/Off-Peak Hours];
+
+    subgraph "AI/ML Decision Engine (RIC)"
+        F[Predictive Analysis] --> G{Optimization Triggered?};
+        C --> F;
+        D --> F;
+        E --> F;
+    end
+
+    G -- Yes --> H[Calculate Optimal Route];
+    G -- No --> A;
+
+    H --> I{Re-route Traffic}; 
+    I -- Success --> J[Log Action & Monitor];
+    I -- Failure --> K[Alert Operator & Revert];
+    J --> A;
+    K --> A;
+
+    style F fill:#ccf,stroke:#333,stroke-width:2px
+    style G fill:#f9f,stroke:#333,stroke-width:2px
